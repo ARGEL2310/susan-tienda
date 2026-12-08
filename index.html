@@ -1,0 +1,472 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Susan - Tienda en Línea. Perfumes, bolsas y accesorios para dama en La Paz, BCS.">
+  <title>Susan | Tienda en Línea</title>
+
+  <style>
+    :root {
+      --crema: #f8f5ef;
+      --beige: #e9dfd0;
+      --dorado: #b49764;
+      --texto: #403a34;
+      --blanco: #fff;
+      --gris: #77716a;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: var(--crema);
+      color: var(--texto);
+    }
+
+    header {
+      text-align: center;
+      padding: 28px 15px;
+      background: var(--blanco);
+      border-bottom: 1px solid var(--beige);
+    }
+
+    .logo {
+      font-family: Georgia, serif;
+      font-size: 38px;
+      letter-spacing: 7px;
+      color: var(--dorado);
+      margin: 0;
+    }
+
+    header p {
+      margin: 8px 0 0;
+      color: var(--gris);
+      font-size: 13px;
+      letter-spacing: 2px;
+    }
+
+    .hero {
+      text-align: center;
+      padding: 65px 20px;
+      background: var(--beige);
+    }
+
+    .hero h2 {
+      font-family: Georgia, serif;
+      font-size: clamp(30px, 5vw, 46px);
+      font-weight: normal;
+      margin: 0 0 15px;
+    }
+
+    .hero p {
+      font-size: 15px;
+      color: #62594e;
+    }
+
+    .contenedor {
+      max-width: 1150px;
+      margin: auto;
+      padding: 35px 20px;
+    }
+
+    .controles {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 25px;
+    }
+
+    input {
+      width: min(100%, 350px);
+      padding: 13px;
+      border: 1px solid var(--beige);
+      border-radius: 5px;
+      font-size: 14px;
+    }
+
+    .filtros {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 9px;
+      margin-bottom: 30px;
+    }
+
+    .filtros button {
+      padding: 10px 17px;
+      background: var(--blanco);
+      border: 1px solid var(--dorado);
+      color: var(--texto);
+      border-radius: 20px;
+      cursor: pointer;
+    }
+
+    .filtros button.activo,
+    .filtros button:hover {
+      background: var(--dorado);
+      color: white;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 22px;
+    }
+
+    .producto {
+      background: white;
+      border-radius: 8px;
+      overflow: hidden;
+      box-shadow: 0 3px 12px #0000000b;
+    }
+
+    .producto img {
+      width: 100%;
+      height: 240px;
+      object-fit: contain;
+      background: #f4f0e9;
+    }
+
+    .sin-imagen {
+      height: 240px;
+      display: grid;
+      place-items: center;
+      background: #f4f0e9;
+      color: var(--gris);
+      font-family: Georgia, serif;
+      font-size: 20px;
+    }
+
+    .producto-info {
+      padding: 17px;
+    }
+
+    .producto-info h3 {
+      font-family: Georgia, serif;
+      font-size: 19px;
+      margin: 0 0 8px;
+    }
+
+    .categoria {
+      color: var(--gris);
+      font-size: 12px;
+    }
+
+    .descripcion {
+      font-size: 13px;
+      line-height: 1.5;
+      min-height: 38px;
+    }
+
+    .precio {
+      font-size: 20px;
+      font-weight: bold;
+      color: var(--dorado);
+      margin: 15px 0 8px;
+    }
+
+    .disponibilidad {
+      font-size: 12px;
+      margin-bottom: 14px;
+    }
+
+    .disponible {
+      color: #398052;
+    }
+
+    .ultimas {
+      color: #b07828;
+    }
+
+    .agotado {
+      color: #a33e3e;
+    }
+
+    .whatsapp {
+      display: block;
+      text-align: center;
+      text-decoration: none;
+      background: var(--dorado);
+      color: white;
+      padding: 11px;
+      border-radius: 5px;
+      font-size: 13px;
+    }
+
+    .whatsapp:hover {
+      opacity: .85;
+    }
+
+    .sin-resultados {
+      text-align: center;
+      padding: 35px 10px;
+      color: var(--gris);
+      grid-column: 1 / -1;
+    }
+
+    .informacion {
+      background: white;
+      text-align: center;
+      padding: 40px 20px;
+      margin-top: 35px;
+    }
+
+    .informacion h2 {
+      font-family: Georgia, serif;
+      font-weight: normal;
+      color: var(--dorado);
+    }
+
+    .informacion p {
+      line-height: 1.8;
+      font-size: 14px;
+    }
+
+    .contacto {
+      display: inline-block;
+      background: var(--dorado);
+      color: white;
+      padding: 13px 22px;
+      text-decoration: none;
+      border-radius: 5px;
+      margin-top: 10px;
+    }
+
+    footer {
+      background: #403a34;
+      color: white;
+      text-align: center;
+      padding: 22px;
+      font-size: 12px;
+    }
+
+    @media (max-width: 500px) {
+      .hero {
+        padding: 45px 15px;
+      }
+
+      .producto img,
+      .sin-imagen {
+        height: 210px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <h1 class="logo">SUSAN</h1>
+  <p>TIENDA EN LÍNEA</p>
+</header>
+
+<section class="hero">
+  <h2>Detalles que enamoran</h2>
+  <p>Descubre nuestra selección de perfumes, bolsas y accesorios para dama.</p>
+</section>
+
+<main class="contenedor">
+
+  <div class="controles">
+    <input
+      type="search"
+      id="buscador"
+      placeholder="Buscar productos..."
+      aria-label="Buscar productos">
+  </div>
+
+  <div class="filtros">
+    <button class="activo" data-categoria="Todos">Todos</button>
+    <button data-categoria="Perfumes">Perfumes</button>
+    <button data-categoria="Accesorios para dama">Accesorios</button>
+    <button data-categoria="Bolsas">Bolsas</button>
+  </div>
+
+  <div id="productos" class="grid">
+    <p class="sin-resultados">Cargando catálogo...</p>
+  </div>
+
+</main>
+
+<section class="informacion">
+  <h2>¿Cómo realizar tu compra?</h2>
+  <p>
+    Selecciona el producto que te interesa y contáctanos por WhatsApp
+    para consultar disponibilidad y realizar tu apartado.
+  </p>
+
+  <h2>Puntos de entrega</h2>
+  <p>
+    <strong>Amarello Showroom</strong><br>
+    La Paz, Baja California Sur<br>
+    Horario: 11:00 a 19:00 horas
+  </p>
+
+  <p>
+    También podemos acordar entregas en otros puntos de La Paz
+    directamente por WhatsApp.
+  </p>
+
+  <a
+    class="contacto"
+    href="https://wa.me/526121581807"
+    target="_blank"
+    rel="noopener">
+    Contactar por WhatsApp
+  </a>
+</section>
+
+<footer>
+  SUSAN - TIENDA EN LÍNEA<br>
+  La Paz, Baja California Sur, México
+</footer>
+
+<script>
+  const CONFIG = {
+    API_URL: "https://script.google.com/macros/s/AKfycbw1v6RiddO-tvowW64ZNH2FcxYQ_qqIbhenUI8tj07U-pARbRjd0VTIdmS3rSoRuqNI/exec",
+    WHATSAPP: "526121581807"
+  };
+
+  let todosLosProductos = [];
+  let categoriaActual = "Todos";
+
+  const contenedor = document.getElementById("productos");
+  const buscador = document.getElementById("buscador");
+
+  function escapar(texto) {
+    return String(texto ?? "").replace(/[&<>"']/g, caracter => ({
+      "&": "&amp;",
+      "<": "&lt;",
+      ">": "&gt;",
+      '"': "&quot;",
+      "'": "&#039;"
+    })[caracter]);
+  }
+
+  function cargarProductos() {
+    const callback = "susanCatalogoCallback";
+
+    window[callback] = function(datos) {
+      delete window[callback];
+
+      if (!Array.isArray(datos)) {
+        contenedor.innerHTML =
+          '<p class="sin-resultados">No se pudo interpretar el catálogo.</p>';
+        return;
+      }
+
+      todosLosProductos = datos;
+      mostrarProductos();
+    };
+
+    const script = document.createElement("script");
+    script.src = CONFIG.API_URL +
+      "?callback=" + callback +
+      "&t=" + Date.now();
+
+    script.onerror = function() {
+      delete window[callback];
+      contenedor.innerHTML =
+        '<p class="sin-resultados">No fue posible cargar el catálogo. Intenta actualizar la página.</p>';
+    };
+
+    document.body.appendChild(script);
+  }
+
+  function mostrarProductos() {
+    const busqueda = buscador.value.toLowerCase().trim();
+
+    const filtrados = todosLosProductos.filter(producto => {
+      const coincideCategoria =
+        categoriaActual === "Todos" ||
+        producto.categoria === categoriaActual;
+
+      const texto = (
+        producto.nombre + " " +
+        producto.descripcion + " " +
+        producto.categoria
+      ).toLowerCase();
+
+      return coincideCategoria && texto.includes(busqueda);
+    });
+
+    if (filtrados.length === 0) {
+      contenedor.innerHTML =
+        '<p class="sin-resultados">No encontramos productos con esa búsqueda.</p>';
+      return;
+    }
+
+    contenedor.innerHTML = filtrados.map(producto => {
+      const estado = producto.disponibilidad;
+      const agotado = estado === "Agotado";
+
+      const claseEstado =
+        estado === "Disponible" ? "disponible" :
+        estado === "Últimas piezas" ? "ultimas" : "agotado";
+
+      const imagen = producto.imagen
+        ? `<img src="${escapar(producto.imagen)}"
+             alt="${escapar(producto.nombre)}"
+             loading="lazy"
+             onerror="this.outerHTML='<div class=&quot;sin-imagen&quot;>SUSAN</div>'">`
+        : '<div class="sin-imagen">SUSAN</div>';
+
+      const mensaje = encodeURIComponent(
+        "Hola, me interesa el producto: " + producto.nombre +
+        ". ¿Me pueden confirmar disponibilidad y punto de entrega?"
+      );
+
+      return `
+        <article class="producto">
+          ${imagen}
+          <div class="producto-info">
+            <div class="categoria">${escapar(producto.categoria)}</div>
+            <h3>${escapar(producto.nombre)}</h3>
+            <p class="descripcion">${escapar(producto.descripcion)}</p>
+            <div class="precio">
+              ${Number(producto.precio).toLocaleString("es-MX", {
+                style: "currency",
+                currency: "MXN"
+              })}
+            </div>
+            <div class="disponibilidad ${claseEstado}">
+              ${escapar(estado)}
+            </div>
+            ${agotado ? "" : `
+              <a class="whatsapp"
+                 href="https://wa.me/${CONFIG.WHATSAPP}?text=${mensaje}"
+                 target="_blank"
+                 rel="noopener">
+                 Consultar por WhatsApp
+              </a>
+            `}
+          </div>
+        </article>
+      `;
+    }).join("");
+  }
+
+  document.querySelectorAll(".filtros button").forEach(boton => {
+    boton.addEventListener("click", () => {
+      document.querySelectorAll(".filtros button")
+        .forEach(b => b.classList.remove("activo"));
+
+      boton.classList.add("activo");
+      categoriaActual = boton.dataset.categoria;
+      mostrarProductos();
+    });
+  });
+
+  buscador.addEventListener("input", mostrarProductos);
+
+  cargarProductos();
+</script>
+
+</body>
+</html>
